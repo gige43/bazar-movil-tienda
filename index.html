@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#FFD400">
+  <meta name="description" content="Bazar Móvil: elegí productos de bazar y hogar desde tu casa, armá tu carrito y recibilos en la puerta. Vos elegís, yo lo busco y te lo llevo.">
+  <title>BAZAR MÓVIL | Vos elegís, yo lo busco y te lo llevo</title>
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#inicio">
+        <img class="brand-logo" src="assets/images/logo.webp" alt="Bazar Móvil: logo del motocrossista repartidor con el nombre de la tienda">
+      </a>
+
+      <button class="icon-btn menu-toggle" type="button" data-action="toggle-menu" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+
+      <nav class="main-nav" id="mainNav" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#productos">Productos</a>
+        <a href="#condiciones">Condiciones</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-action="open-cart" aria-label="Abrir carrito de compras">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M2 3h2.2l2.3 12.2a2 2 0 0 0 2 1.6h8.7a2 2 0 0 0 2-1.6L21 7H5.4"/></svg>
+          <span class="cart-count" id="cartCount" hidden>0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="status-strip" id="statusStrip" aria-live="polite">
+    <div class="container status-inner">
+      <div class="status-item" id="statusMin">
+        <span class="status-icon" aria-hidden="true">🛵</span>
+        <span class="status-label" id="minLabel">Llevás 0 de 3 productos diferentes</span>
+        <small class="status-sub" id="minSub">Necesitás 3 productos distintos para finalizar</small>
+        <div class="progress" role="progressbar" aria-label="Productos diferentes" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0" id="minProgress"><span id="minBar"></span></div>
+      </div>
+      <div class="status-item" id="statusShip">
+        <span class="status-icon" aria-hidden="true">🎁</span>
+        <span class="status-label" id="shipLabel">Envío gratis: faltan $20.001</span>
+        <small class="status-sub" id="shipSub">Supera los $20.000 para conseguirlo</small>
+        <div class="progress" role="progressbar" aria-label="Progreso hacia envío gratis" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="shipProgress"><span id="shipBar"></span></div>
+      </div>
+    </div>
+  </div>
+
+  <main>
+    <section class="site-section hero" id="inicio">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Bazar y hogar a domicilio</span>
+          <h1>¡Bienvenidos a <span>BAZAR MÓVIL</span>!</h1>
+          <div class="hero-lead">
+            <p>¿Necesitás algo de bazar y no tenés tiempo para salir a buscarlo? <b>Yo me encargo.</b></p>
+            <p>Soy una persona que busca los productos directamente en los locales comerciales y te los lleva hasta la puerta de tu casa.</p>
+            <p>Vos elegís lo que necesitás desde la comodidad de tu hogar, armás tu carrito y yo me encargo del resto.</p>
+            <p><b>¡Elegí, comprá y recibí!</b></p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary btn-lg" href="#productos">VER PRODUCTOS</a>
+            <a class="btn btn-outline btn-lg" href="#como-funciona">¿Cómo funciona?</a>
+          </div>
+        </div>
+        <div>
+          <img class="hero-logo" src="assets/images/logo.webp" alt="Bazar Móvil: logo del motocrossista repartidor con el nombre de la tienda">
+          <p class="hero-note"><strong>VOS ELEGÍS, YO LO BUSCO Y TE LO LLEVO.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section steps" id="como-funciona">
+      <div class="container">
+        <div class="section-head">
+          <h2>Así de simple</h2>
+          <p>Tres pasos y lo tenés en tu puerta.</p>
+        </div>
+        <div class="grid-3">
+          <article class="step-card">
+            <div class="step-num">1</div>
+            <h3>Elegí tus productos</h3>
+            <p>Buscá por nombre o filtrá por categoría. Mirá las fotos, los precios y las ofertas.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">2</div>
+            <h3>Armá tu carrito</h3>
+            <p>Sumá al menos 3 productos diferentes y enterate cuánto falta para el envío gratis.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">3</div>
+            <h3>Recibí en casa</h3>
+            <p>Finalizás por WhatsApp, coordinamos la entrega y yo te lo llevo. Sin pagos online.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section rules" id="condiciones">
+      <div class="container">
+        <div class="rules-grid">
+          <article class="rule-card">
+            <span class="rule-tag">Condición 1</span>
+            <strong>Compra mínima de 3 productos distintos</strong>
+            <span>Repetir un producto 3 veces no cuenta como 3 productos diferentes.</span>
+          </article>
+          <article class="rule-card">
+            <span class="rule-tag">Condición 2</span>
+            <strong>Envío gratis con compras superiores a $20.000</strong>
+            <span>Con $20.000 o menos, el envío se coordina por WhatsApp.</span>
+          </article>
+          <article class="rule-card">
+            <span class="rule-tag">Sin sorpresas</span>
+            <strong>La compra se confirma por WhatsApp</strong>
+            <span>No hay cobros online: recibís el pedido y coordinás la entrega conmigo.</span>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section catalog" id="productos">
+      <div class="container">
+        <div class="section-head">
+          <h2>Nuestros productos</h2>
+          <p>Tocá la foto para verla grande y leer la descripción. Después agregá al carrito.</p>
+        </div>
+        <div class="catalog-toolbar">
+          <label class="search-box" for="searchInput">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input class="input" id="searchInput" type="search" placeholder="Buscar por nombre..." autocomplete="off">
+          </label>
+          <div class="catalog-actions">
+            <label class="page-size-label" for="pageSize">Mostrar</label>
+            <select class="input" id="pageSize" aria-label="Cantidad de productos a mostrar">
+              <option value="12">12 productos</option>
+              <option value="24">24 productos</option>
+              <option value="48">48 productos</option>
+              <option value="all">Ver todos</option>
+            </select>
+            <span class="result-count" id="resultCount"></span>
+          </div>
+        </div>
+        <div class="chips" id="categoryChips" role="group" aria-label="Filtrar por categoría"></div>
+        <div class="product-grid" id="productGrid"></div>
+        <div class="catalog-more" id="catalogMore" hidden>
+          <button class="btn btn-outline btn-lg" id="loadMoreBtn" type="button" data-action="load-more">Ver más productos</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="site-section" id="adminSection">
+      <div class="container">
+        <div id="adminLogin" class="login-wrap">
+          <h1>Administración</h1>
+          <p class="settings-note">Área exclusiva del propietario. Ingresá tu contraseña para gestionar productos, categorías, precios y WhatsApp.</p>
+          <div class="form-field">
+            <label for="adminPassInput">Contraseña</label>
+            <input class="input" id="adminPassInput" type="password" autocomplete="current-password" placeholder="Contraseña">
+          </div>
+          <button class="btn btn-dark btn-block" type="button" data-action="admin-login" style="margin-top:14px">INGRESAR</button>
+          <p class="login-hint" style="margin-top:14px">Contraseña inicial: <b>bazar2026</b>. Cambiala en Ajustes después de entrar.</p>
+          <a href="#inicio" style="display:inline-block;margin-top:14px;font-size:.85rem">← Volver a la tienda</a>
+        </div>
+
+        <div id="adminDash" hidden>
+          <div class="admin-head">
+            <h1>Panel de administración</h1>
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+              <span class="admin-pill">Solo propietario</span>
+              <button class="btn btn-sm btn-outline" type="button" data-action="admin-exit">Ver tienda</button>
+              <button class="btn btn-sm btn-danger" type="button" data-action="admin-logout">Cerrar sesión</button>
+            </div>
+          </div>
+
+          <div class="admin-tabs" role="tablist">
+            <button class="admin-tab active" type="button" data-tab="productos" role="tab">Productos</button>
+            <button class="admin-tab" type="button" data-tab="categorias" role="tab">Categorías</button>
+            <button class="admin-tab" type="button" data-tab="ajustes" role="tab">Ajustes</button>
+          </div>
+
+          <div class="admin-panel active" id="panelProductos">
+            <div class="admin-card">
+              <h2 id="productFormTitle">Agregar producto</h2>
+              <form id="productForm">
+                <input type="hidden" id="productId">
+                <input type="hidden" id="productImageValue">
+                <div class="form-grid">
+                  <div class="form-field full">
+                    <label for="productName">Nombre *</label>
+                    <input class="input" id="productName" required maxlength="90">
+                  </div>
+                  <div class="form-field full">
+                    <label for="productDesc">Descripción</label>
+                    <textarea class="input" id="productDesc" maxlength="240"></textarea>
+                  </div>
+                  <div class="form-field">
+                    <label for="productPrice">Precio (ARS) *</label>
+                    <input class="input" id="productPrice" type="number" min="0" step="1" required>
+                  </div>
+                  <div class="form-field">
+                    <label for="productOldPrice">Precio anterior (para ofertas)</label>
+                    <input class="input" id="productOldPrice" type="number" min="0" step="1">
+                  </div>
+                  <div class="form-field">
+                    <label for="productCategory">Categoría</label>
+                    <select class="input" id="productCategory"></select>
+                  </div>
+                  <div class="form-field">
+                    <label for="productImageChoice">Imagen del catálogo</label>
+                    <select class="input" id="productImageChoice"></select>
+                  </div>
+                  <div class="form-field">
+                    <label for="productImageFile">O subir una foto propia (JPG, PNG o WebP)</label>
+                    <input class="input" id="productImageFile" type="file" accept="image/jpeg,image/png,image/webp">
+                  </div>
+                  <div class="form-field">
+                    <label>Vista previa</label>
+                    <img class="image-preview" id="imagePreview" src="assets/images/placeholder.svg" alt="Vista previa de la imagen">
+                  </div>
+                  <div class="form-field full checkbox-row">
+                    <label><input type="checkbox" id="productOferta"> Marcar como oferta</label>
+                    <label><input type="checkbox" id="productActive" checked> Producto activo (visible en la tienda)</label>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button class="btn btn-primary" type="submit">GUARDAR PRODUCTO</button>
+                  <button class="btn btn-outline" type="button" data-action="product-reset">Limpiar formulario</button>
+                </div>
+              </form>
+            </div>
+            <div class="admin-card">
+              <h2>Productos cargados</h2>
+              <div class="table-wrap"><table class="admin-table">
+                <thead><tr><th>Foto</th><th>Nombre</th><th>Categoría</th><th>Precio</th><th>Estado</th><th>Acciones</th></tr></thead>
+                <tbody id="adminProductTable"></tbody>
+              </table></div>
+            </div>
+          </div>
+
+          <div class="admin-panel" id="panelCategorias">
+            <div class="admin-card">
+              <h2>Categorías</h2>
+              <p class="settings-note">Ofertas es una categoría automática: se completa marcando productos como oferta.</p>
+              <form id="categoryForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px">
+                <input class="input" id="categoryName" placeholder="Nombre de la nueva categoría" required maxlength="40" style="max-width:300px">
+                <button class="btn btn-dark" type="submit">AGREGAR CATEGORÍA</button>
+              </form>
+              <div id="categoryList"></div>
+            </div>
+          </div>
+
+          <div class="admin-panel" id="panelAjustes">
+            <div class="admin-card">
+              <h2>Datos de contacto y acceso</h2>
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="adminPhone">Número de WhatsApp (con código de país)</label>
+                  <input class="input" id="adminPhone" inputmode="numeric" placeholder="5493425466872">
+                  <small class="settings-note">Ejemplo: 5493425466872 (sin espacios, guiones ni +).</small>
+                </div>
+                <div class="form-field">
+                  <label for="adminPassword">Contraseña de administración</label>
+                  <input class="input" id="adminPassword" type="password" autocomplete="new-password">
+                </div>
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="button" data-action="admin-save-settings">GUARDAR AJUSTES</button>
+              </div>
+            </div>
+            <div class="admin-card">
+              <h2>Respaldo del catálogo</h2>
+              <p class="settings-note">Los datos se guardan en este navegador. Exportá una copia para no perderlos y restaurarla en otro equipo.</p>
+              <div class="form-actions">
+                <button class="btn btn-outline" type="button" data-action="admin-export">EXPORTAR JSON</button>
+                <label class="btn btn-outline" for="importFile">IMPORTAR JSON</label>
+                <input type="file" id="importFile" accept="application/json" hidden>
+                <button class="btn btn-danger" type="button" data-action="admin-reset">RESTABLECER CATÁLOGO ORIGINAL</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand"><img class="footer-logo" src="assets/images/logo.webp" alt="Bazar Móvil"></div>
+          <p class="footer-copy"><strong>VOS ELEGÍS, YO LO BUSCO Y TE LO LLEVO.</strong><br>Bazar, hogar y limpieza llevados hasta la puerta de tu casa. Compra mínima de 3 productos diferentes. Sin cobros online.</p>
+        </div>
+        <div class="footer-links">
+          <a href="#productos">Productos</a>
+          <a href="#como-funciona">Cómo funciona</a>
+          <a href="#condiciones">Condiciones de compra</a>
+          <a href="#admin">Acceso para propietarios</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© Bazar Móvil</span>
+        <span id="footerPhone"></span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay" id="overlay" data-action="close-cart"></div>
+
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Carrito de compras" aria-hidden="true" inert>
+    <div class="drawer-head">
+      <h2>Mi carrito</h2>
+      <button class="close-btn" type="button" data-action="close-cart" aria-label="Cerrar carrito (×)">×</button>
+    </div>
+    <div class="drawer-body">
+      <div id="cartItems"></div>
+    </div>
+    <div class="drawer-foot">
+      <div id="cartProgress"></div>
+      <div id="cartMissing"></div>
+      <div class="delivery-box">
+        <h3>Datos para coordinar la entrega</h3>
+        <input class="input" id="deliveryNombre" type="text" placeholder="Nombre" maxlength="60" autocomplete="name">
+        <input class="input" id="deliveryDireccion" type="text" placeholder="Dirección" maxlength="100" autocomplete="street-address">
+        <input class="input" id="deliveryBarrio" type="text" placeholder="Barrio o localidad" maxlength="60">
+      </div>
+      <div id="cartSummary"></div>
+      <button class="btn btn-primary btn-lg btn-block" id="checkoutBtn" type="button" data-action="checkout">FINALIZAR PEDIDO</button>
+      <p class="checkout-note">Se abrirá WhatsApp con tu pedido listo para enviar. No se realizan cobros online.</p>
+    </div>
+  </aside>
+
+  <div class="lightbox" id="productLightbox" hidden>
+    <div class="lightbox-backdrop" data-action="close-product"></div>
+    <div class="lightbox-dialog" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle" aria-describedby="lightboxDesc">
+      <button class="close-btn lightbox-close" id="lightboxClose" type="button" data-action="close-product" aria-label="Cerrar foto (×)">×</button>
+      <div class="lightbox-media" id="lightboxMedia"></div>
+      <div class="lightbox-info">
+        <h2 id="lightboxTitle"></h2>
+        <div class="price-row" id="lightboxPrice"></div>
+        <p class="lightbox-desc" id="lightboxDesc"></p>
+        <button class="btn btn-primary btn-block" id="lightboxAdd" type="button" data-action="lightbox-add">AGREGAR AL CARRITO</button>
+        <p class="checkout-note">Tocá fuera de la foto o presioná Esc para cerrar.</p>
+      </div>
+    </div>
+  </div>
+
+  <a class="whatsapp-float" id="whatsappFloat" href="#" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8 8 0 1 1 12 20zm4.4-5.9c-.2-.1-1.4-.7-1.6-.8s-.4-.1-.5.2-.6.8-.7.9-.3.1-.5 0a6.6 6.6 0 0 1-2-1.2 7.5 7.5 0 0 1-1.4-1.7c-.1-.2 0-.4.1-.5l.4-.5.2-.4v-.4l-.8-1.9c-.2-.5-.4-.4-.5-.4h-.5c-.2 0-.5.1-.7.3s-.9.9-.9 2.1.9 2.4 1 2.6 1.8 2.7 4.3 3.8c.6.3 1.1.4 1.5.5.6.2 1.2.2 1.6.1.5-.1 1.4-.6 1.6-1.1.2-.6.2-1 .2-1.1-.1-.2-.2-.2-.4-.3z"/></svg>
+  </a>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/rules.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
