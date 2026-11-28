@@ -9,12 +9,23 @@
   var KEY_DELIVERY = 'bazar_movil_delivery_v1';
   var KEY_SESSION = 'bazar_movil_admin_session';
   var KEY_PAGE_SIZE = 'bazar_movil_page_size_v1';
-  var SEED_VERSION = 6; /* 6 = 5 productos nuevos + actualización de precios de 2 manteles */
+  var SEED_VERSION = 7; /* 7 = ganancia del 20% cuando el precio original supera $50.000 */
   var SAMPLE_IDS = ['p01', 'p02', 'p03', 'p04', 'p05', 'p06', 'p07', 'p08', 'p09',
     'p10', 'p11', 'p12', 'p13', 'p14', 'p15', 'p16', 'p17'];
   var PRICE_UPDATES = {
     p197: { was: 26500, wholesalePrice: 27000, price: 35100 },
     p198: { was: 26500, wholesalePrice: 18000, price: 23400 }
+  };
+  /* Precios que pasaron del 30% al 20% por superar los $50.000 originales. */
+  var MARGIN_UPDATES = {
+    p29: { was: 73229, price: 67596 },
+    p86: { was: 93860, price: 86640 },
+    p106: { was: 77090, price: 71160 },
+    p127: { was: 67600, price: 62400 },
+    p145: { was: 73060, price: 67440 },
+    p201: { was: 83200, price: 76800 },
+    p203: { was: 85150, price: 78600 },
+    p204: { was: 72800, price: 67200 }
   };
   var pageSize = loadJSON(KEY_PAGE_SIZE, 12);
   if (pageSize !== 'all' && !(Number(pageSize) > 0)) pageSize = 12;
@@ -87,6 +98,18 @@
         stored.products.forEach(function (p) {
           if (p.id === id && p.wholesalePrice === update.was) {
             p.wholesalePrice = update.wholesalePrice;
+            p.price = update.price;
+          }
+        });
+      });
+      /* Ganancia 20% cuando el precio original supera $50.000. Solo tocamos
+         precios que siguen calculados con el 30% anterior, para respetar
+         cualquier precio editado a mano por el propietario. La lista explícita
+         también funciona en la versión pública, que no expone wholesalePrice. */
+      Object.keys(MARGIN_UPDATES).forEach(function (id) {
+        var update = MARGIN_UPDATES[id];
+        stored.products.forEach(function (p) {
+          if (p.id === id && p.price === update.was) {
             p.price = update.price;
           }
         });

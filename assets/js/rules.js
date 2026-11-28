@@ -5,10 +5,23 @@
   var MIN_DIFFERENT = 3;
   var FREE_THRESHOLD = 20000;
   var SHIPPING_COST = 5000;
+  var HIGH_PRICE_THRESHOLD = 50000;
+  var DEFAULT_MARKUP = 0.3;
+  var HIGH_PRICE_MARKUP = 0.2;
 
   function money(value) {
     var number = Number(value) || 0;
     return '$' + new Intl.NumberFormat('es-AR', { maximumFractionDigits: 0 }).format(Math.round(number));
+  }
+
+  /* Ganancia: 30% por defecto; 20% cuando el precio original supera $50.000. */
+  function markupFor(wholesale) {
+    return Number(wholesale) > HIGH_PRICE_THRESHOLD ? HIGH_PRICE_MARKUP : DEFAULT_MARKUP;
+  }
+
+  function finalPrice(wholesale) {
+    var value = Number(wholesale) || 0;
+    return Math.round(value * (1 + markupFor(value)));
   }
 
   function normalizePhone(value) {
@@ -99,6 +112,11 @@
     MIN_DIFFERENT: MIN_DIFFERENT,
     FREE_THRESHOLD: FREE_THRESHOLD,
     SHIPPING_COST: SHIPPING_COST,
+    HIGH_PRICE_THRESHOLD: HIGH_PRICE_THRESHOLD,
+    DEFAULT_MARKUP: DEFAULT_MARKUP,
+    HIGH_PRICE_MARKUP: HIGH_PRICE_MARKUP,
+    markupFor: markupFor,
+    finalPrice: finalPrice,
     money: money,
     normalizePhone: normalizePhone,
     cartSummary: cartSummary,
